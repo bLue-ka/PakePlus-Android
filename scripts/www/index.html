@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131410" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="练一个">
+<meta name="description" content="个人自用的离线健身本：自选动作、自己排训练计划、记录每组训练与每天饮食。">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f7a4d'/%3E%3Cpath d='M18 25v14M46 25v14M25 32h14' stroke='%23f7f5ee' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>练一个 · 训练与饮食</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+
+<noscript>
+  <div style="padding:24px;font-family:sans-serif">
+    这个页面需要开启 JavaScript 才能使用。
+  </div>
+</noscript>
+
+<div id="restbar" class="restbar" hidden>
+  <div class="restbar__track"><i id="restfill"></i></div>
+  <div class="restbar__row">
+    <span class="restbar__label" id="restlabel">组间休息</span>
+    <b class="restbar__time" id="resttime">00:00</b>
+    <button class="restbar__btn" data-rest="add" type="button">+30s</button>
+    <button class="restbar__btn restbar__btn--primary" data-rest="skip" type="button">跳过</button>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>
+/* PWA：装上主屏幕后可离线打开；file:// 打开时跳过注册 */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
